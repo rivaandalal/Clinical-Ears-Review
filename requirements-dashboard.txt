@@ -1,0 +1,7 @@
+# Optional Firebase authentication dependencies, verified with requirements.lock.txt.
+# The local dashboard itself uses the standard library and existing SoundFile.
+google-auth==2.60.0
+requests==2.34.2
+cryptography==50.0.2
+pyasn1==0.6.4
+pyasn1-modules==0.4.2

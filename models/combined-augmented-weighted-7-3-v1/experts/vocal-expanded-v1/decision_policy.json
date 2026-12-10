@@ -1,0 +1,23 @@
+{
+  "thresholds": {
+    "Coughing_Audios": 0.5,
+    "Sneezing_Audios": 0.5,
+    "Throat_Clearing_Audios": 0.5,
+    "Moaning_Audios": 0.5,
+    "Panting_Audios": 0.5,
+    "Screaming_Audios": 0.5,
+    "Crying_Audios": 0.5,
+    "Gasp_Audios": 0.5,
+    "Snoring_Audios": 0.5,
+    "background": 0.24528829753398895
+  },
+  "margin": 0.0,
+  "silence_dbfs": -55.0,
+  "fit_split": "val",
+  "fit_cohort": "886 frozen policy-validation originals",
+  "test_used_for_selection": false,
+  "probability_calibrated": false,
+  "selection": "Exact 7:3 recall:precision for targets and 7:3 precision:recall for joint background; restored without new optimization.",
+  "source_policy_lock_sha256": "4625e404ce4b495ebbd56b7097dad98ce490ff20a5879c2c766de109016574b7",
+  "source_configuration": "augmented_combined"
+}

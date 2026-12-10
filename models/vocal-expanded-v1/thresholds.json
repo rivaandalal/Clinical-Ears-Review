@@ -1,0 +1,12 @@
+{
+  "Coughing_Audios": 0.525,
+  "Sneezing_Audios": 0.4,
+  "Throat_Clearing_Audios": 0.825,
+  "Moaning_Audios": 0.85,
+  "Panting_Audios": 0.85,
+  "Screaming_Audios": 0.85,
+  "Crying_Audios": 0.825,
+  "Gasp_Audios": 0.95,
+  "Snoring_Audios": 0.95,
+  "background": 0.4
+}

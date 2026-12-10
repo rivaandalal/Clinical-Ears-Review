@@ -1,0 +1,46 @@
+{
+  "schema_version": 2,
+  "status": "complete",
+  "sample_rate": 16000,
+  "segment_seconds": 10,
+  "embedding_dim": 2048,
+  "feature_pipeline": "yamnet-16khz-mean-max-v3",
+  "preprocessing": "mono-first-10s-native-duration-no-normalization",
+  "pooling": "mean_max",
+  "background_class": "background",
+  "classes": [
+    "Panting_Audios",
+    "background"
+  ],
+  "minimum_audio_seconds": 0.25,
+  "model_file": "yamnet_classifier.keras",
+  "labels_file": "classes.npy",
+  "backbone_sha256": "4730c9bde533285dc0b74b8b94c798273b40d91fc746b17f0c9281ac8764d6b8",
+  "artifact_sha256": {
+    "yamnet_classifier.keras": "bac34d27b9d4b561159e2b3f65885947d48403bbc05f662978d818b7f4709a3e",
+    "classes.npy": "6981583cb955abc60dac911e91922b4084ab7beebd526e8ec6d73564ec6b812b"
+  },
+  "decision_policy_sha256": "39edfb34607da4da77b6bc1f7efaa1e5a37293741dd6d3fec63e43b5080c86d0",
+  "feature_manifest_sha256": "53a020d5c0abdd4ad240cc94021bbd1be2d6b2842d474dd0391f96e475088165",
+  "experiment_plan_sha256": "4be32420809f0c5321f7d56bf0434bb134477cb7b895f9440911728accbd8364",
+  "probability_calibrated": false,
+  "scope": "Heavy/strong source-protocol breathing and acted panting vs non-target acoustic controls. Dedicated research detector, not diagnosis or a replacement for the core sound model.",
+  "license_notice": "PTIT licence unresolved; explicit user-authorized local fitting. Deeply CC-BY-NC-ND and prior research source restrictions remain. No raw audio, source names or demographics redistributed.",
+  "training": {
+    "recordings": 338,
+    "positive_recordings": 84,
+    "negative_recordings": 254,
+    "counts": {
+      "nonverbal/background": 60,
+      "nonverbal/Panting_Audios": 24,
+      "original/background": 80,
+      "ptit_fresh/Panting_Audios": 60,
+      "ptit_fresh/background": 114
+    },
+    "solver": "L2 logistic regression",
+    "C": 0.1,
+    "iterations": 86,
+    "export_max_abs_difference": 2.298433834369007e-07,
+    "test_used_for_selection": false
+  }
+}

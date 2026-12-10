@@ -1,0 +1,38 @@
+{
+  "evidence": {
+    "crackle": {
+      "negative_enabled": true,
+      "positive_enabled": false,
+      "positive_support": 171,
+      "usable_policy_cycles": 520
+    },
+    "wheeze": {
+      "negative_enabled": true,
+      "positive_enabled": true,
+      "positive_support": 79,
+      "usable_policy_cycles": 520
+    }
+  },
+  "fit_split": "policy_val",
+  "probability_calibrated": false,
+  "schema_version": 1,
+  "score_type": "signed_linear_svm_margin",
+  "selection": {
+    "minimum_accepted_cycles": 10,
+    "negative_precision_target": 0.8,
+    "note": "Validation selection criteria, not a guarantee of held-out or clinical accuracy.",
+    "positive_precision_target": 0.75
+  },
+  "silence_dbfs": -100.0,
+  "test_used_for_selection": false,
+  "thresholds": {
+    "crackle": {
+      "negative": -1e-09,
+      "positive": null
+    },
+    "wheeze": {
+      "negative": -1e-09,
+      "positive": 1.2637293827974883
+    }
+  }
+}

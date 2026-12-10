@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "model_id": "combined-augmented-weighted-7-3-v1",
+  "status": "experimental_opt_in",
+  "recording_domain": "ambient",
+  "experts": {
+    "nonverbal-v1": {
+      "directory": "models/combined-augmented-weighted-7-3-v1/experts/nonverbal-v1",
+      "metadata_sha256": "79fbf4766243a39344396dfe6916dfb38934226397df35a75ce4009ae6139a32"
+    },
+    "candidate": {
+      "directory": "models/combined-augmented-weighted-7-3-v1/experts/candidate",
+      "metadata_sha256": "8be8c9e0db145174519d16d26294cafbf8b0fe9f7603f6235d92122d0002a776"
+    },
+    "vocal-expanded-v1": {
+      "directory": "models/combined-augmented-weighted-7-3-v1/experts/vocal-expanded-v1",
+      "metadata_sha256": "9c32d148704cdb843f64feee179bcc6faa5f934dd0f06e80dbb2d1acb9e2865d"
+    }
+  },
+  "routes": {
+    "Coughing_Audios": "nonverbal-v1",
+    "Sneezing_Audios": "nonverbal-v1",
+    "Throat_Clearing_Audios": "nonverbal-v1",
+    "Crying_Audios": "candidate",
+    "Screaming_Audios": "candidate",
+    "Snoring_Audios": "candidate",
+    "Moaning_Audios": "candidate",
+    "Gasp_Audios": "vocal-expanded-v1",
+    "Panting_Audios": "candidate"
+  },
+  "window_seconds": 10,
+  "hop_seconds": 2,
+  "rule": "Full original expert argmax, threshold, margin and minimum duration, followed by assigned-label filtering; retain all accepted targets without cross-head score comparison.",
+  "selection": "User-requested restoration of archived augmented_combined weights/routes and validation-selected exact 7:3 policies.",
+  "new_training": false,
+  "joint_calibration": false,
+  "unbiased_test": false,
+  "excluded_targets": [
+    "wheeze",
+    "crackle"
+  ],
+  "training_report": "reports/codeX_V3/mac-2026-10-12-non-fsd50k/comparison_summary.json",
+  "selection_lock_sha256": "23f6a72ec5f2475678d0b6084b126a7220cdbddcf899c94a89ca5da33ab41ef6",
+  "restored_policy_lock_sha256": "4625e404ce4b495ebbd56b7097dad98ce490ff20a5879c2c766de109016574b7",
+  "restored_policy_report": "reports/codeX_V3/weighted-7-3-thresholds-2026-10-12"
+}

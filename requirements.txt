@@ -1,0 +1,13 @@
+# CPU-only YAMNet baseline; PANNs is an optional separate environment.
+numpy>=1.26,<2.1
+scipy>=1.12,<2
+soundfile>=0.12,<0.14
+tensorflow==2.20.0
+tensorflow-hub==0.16.1
+tf-keras==2.20.1
+joblib>=1.3,<2
+scikit-learn==1.7.2
+websockets>=15,<16
+
+# TensorFlow Hub 0.16 imports pkg_resources, removed in newer setuptools.
+setuptools==80.9.0

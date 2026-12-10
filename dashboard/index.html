@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Clinical Ears · main</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <section class="intro"><h1>Clinical Ears Hospital Monitoring System</h1><div class="connection"><span id="connection-dot" class="dot"></span><span id="connection">Checking connection…</span><small id="updated">Waiting for a response</small></div></section>
+    <div id="global-error" class="notice error" role="alert" hidden></div>
+    <div class="review-column record-details">
+        <section class="panel analysis-panel"><div class="panel-heading monitor-heading"><h2>Recording Monitor</h2><a class="button-link" href="#analyze-recording">Analyze a recording</a></div>
+          <div class="recording-picker"><label for="recording-choice">Select Recording</label><select id="recording-choice"><option value="">No saved recordings</option></select></div>
+          <div id="review-empty" class="empty"><span class="empty-wave" aria-hidden="true">▂ ▄ ▇ ▃ ▅ ▂</span><h3>No recording selected</h3><p>Analyze a WAV or select a saved result.<br>The timeline will show observed sounds and quiet/background periods.</p></div>
+          <div id="recording-review" hidden>
+            <div class="review-head"><div><p class="device-label" id="review-device"></p><h3 id="review-title"></h3><p class="muted" id="review-meta"></p><p class="muted">Sound types: <span id="stat-types">—</span></p></div><span class="badge" id="review-state"></span></div>
+            <div class="stats recording-stats"><div><span>Recording Duration</span><strong id="stat-duration">—</strong></div><div><span>Detected Sound Regions</span><strong id="stat-events">—</strong></div><div><span>Repeated / Sustained Groups</span><strong id="stat-episodes">—</strong></div></div>
+            <div id="state-breakdown" class="state-breakdown"></div>
+            <div id="review-warnings" class="notice info" hidden></div>
+            <section class="top-sounds-section" aria-labelledby="top-sounds-title"><div class="section-title"><h3 id="top-sounds-title">Top 3 Most Frequent Sounds</h3><span>Selected recording · acoustic regions</span></div><div id="top-sounds" class="top-sounds"></div></section>
+            <section class="hour-panel" aria-labelledby="hours-title"><div class="section-title"><div><h3 id="hours-title">Sound Activity by Hour</h3></div><span>Selected recording · active share of observed time</span></div>
+              <p class="muted">Enter the actual recording start to view activity by hour. Hours without recorded audio remain unknown.</p>
+              <form id="clock-form" class="clock-form"><div><label for="recording-start">Recording start</label><input id="recording-start" type="datetime-local" step="1" required></div><div><label for="recording-zone">Recording time zone</label><input id="recording-zone" list="time-zones" value="Asia/Kolkata" required autocomplete="off"><datalist id="time-zones"></datalist></div><button type="submit" class="secondary">Apply time</button><button type="button" id="clear-clock" class="text-button">Clear</button></form>
+              <p id="clock-status" class="footnote" role="status">No recording time supplied. Hourly analysis is unavailable.</p>
+              <div class="focus-controls"><span>Focus hours</span><label for="focus-start">From</label><select id="focus-start" aria-label="Focus start hour"></select><label for="focus-end">to</label><select id="focus-end" aria-label="Focus end hour"></select><small>Wraps across midnight</small></div>
+              <div id="hour-chart" class="hour-chart" role="img" aria-label="Hourly analysis requires a recording start time"></div><div class="hour-legend"><span><i class="swatch target"></i>Active time / observed time</span><span><i class="swatch focus"></i>Focus hours</span><span>— Not observed</span></div>
+              <p id="hour-insight" class="pattern-insight"></p>
+              <details class="details"><summary>Hourly coverage and measurements</summary><div class="table-scroll"><table><thead><tr><th scope="col">Hour</th><th scope="col">Observed</th><th scope="col">Active</th><th scope="col">Region starts</th><th scope="col">Starts/observed min</th></tr></thead><tbody id="hour-body"></tbody></table></div></details>
+              <p class="footnote">Unrecorded hours are unknown. A five-minute sample cannot describe a full night. Timing alone does not establish sleep, sleep apnoea or another condition. Snoring rates require accepted, timed snoring detections; pretrained context scores cannot supply them.</p>
+            </section>
+            <section class="pattern-panel" aria-labelledby="patterns-title">
+              <div class="section-title"><div><h3 id="patterns-title">Sound Frequency and Duration</h3></div><button id="export-metrics" type="button" class="secondary">Export metrics ↓</button></div>
+              <p class="muted">Describe each sound using acoustic regions, active time and repeated groups. These measurements do not establish medical severity.</p>
+              <div class="pattern-controls"><div><label for="sound-filter">Explore a sound</label><select id="sound-filter"><option value="all">All detected sounds</option></select></div><p id="coverage-note" class="footnote"></p></div>
+              <div class="metric-strip"><div><span>Acoustic regions</span><strong id="metric-count">—</strong><small>Estimated separated bouts</small></div><div><span>Regions / observed min</span><strong id="metric-rate">—</strong><small>Only this recorded sample</small></div><div><span>Active time</span><strong id="metric-active">—</strong><small id="metric-share">Overlaps counted once</small></div><div><span>Longest region</span><strong id="metric-longest">—</strong><small>Experimental timing</small></div></div>
+              <div id="pattern-insight" class="pattern-insight" role="status"></div>
+              <div class="table-scroll"><table id="sound-metrics"><caption>Per-sound acoustic measurements</caption><thead><tr><th scope="col">Sound</th><th scope="col">Regions</th><th scope="col">Regions/min</th><th scope="col">Active time</th><th scope="col">Longest</th><th scope="col">Repeated / sustained groups</th></tr></thead><tbody id="sound-metrics-body"></tbody></table></div>
+              <p class="footnote">Repeated and sustained groups use the backend’s stated timing rules. One region can contain several coughs or sneezes. Active time is model support within analysis cells, not an exact physiological duration.</p>
+            </section>
+            <div class="section-title"><h3>Sound timeline</h3><span>Time within recording</span></div><div class="legend"><span><i class="swatch target"></i>Sound event</span><span><i class="swatch background"></i>Background</span><span><i class="swatch quiet"></i>Quiet</span><span><i class="swatch uncertain"></i>Uncertain</span><span><i class="swatch experimental"></i>Experimental</span><span><i class="swatch unavailable"></i>Unavailable</span></div>
+            <div id="timeline" class="timeline" role="img" aria-label="No timeline loaded"></div><p id="timeline-note" class="footnote"></p>
+            <div class="analysis-grid"><div><div class="section-title"><h3>Observed sounds</h3><span>Raw peak score</span></div><div id="observed-sounds"></div></div><div><div class="section-title"><h3>Episodes</h3><span>Temporal grouping</span></div><div id="episode-list"></div></div></div>
+            <div id="pretrained-context" hidden></div><div id="help-results" hidden></div><div id="save-controls"></div>
+            <details class="details"><summary>Window-level evidence and raw scores</summary><div class="table-scroll"><table><thead><tr><th>Time</th><th>Decision</th><th>Sound / reason</th><th>Raw score</th><th>Class scores</th></tr></thead><tbody id="window-body"></tbody></table></div><div id="record-scores"></div></details>
+            <section class="download-section"><h3>Download Report</h3><p class="muted">Save the selected result and its original evidence as JSON.</p><button id="export-result" class="primary" type="button" disabled>Download result</button></section>
+          </div>
+        </section>
+        <section class="panel comparison-panel"><div class="panel-heading"><h2>Compare Recordings</h2><span class="muted">Descriptive, not an accuracy test</span></div><div class="comparison-selects"><div><label for="compare-a">First recording</label><select id="compare-a"><option value="">Select a recording</option></select></div><div><label for="compare-b">Second recording</label><select id="compare-b"><option value="">Select a recording</option></select></div></div><div id="comparison" class="muted">Two saved analyses are needed for a comparison.</div></section>
+    </div>
+    <div class="workspace">
+        <section class="panel test-panel upload-panel" id="analyze-recording"><div class="panel-heading"><h2>Analyze a Recording</h2></div><p class="muted">A mono or stereo WAV, up to 5 minutes and 50 MiB. The recording stays on this computer.</p>
+          <form id="predict-form"><label class="file-picker" for="audio-file"><span class="upload-icon" aria-hidden="true">↑</span><strong>Choose a WAV file</strong><span id="file-name">Include gaps to study repeated events</span><input id="audio-file" type="file" accept=".wav,audio/wav" required></label>
+            <div id="model-choice-controls" hidden><label for="model-choice">Analysis model</label><select id="model-choice" aria-describedby="model-choice-note"></select><p id="model-choice-note" class="footnote"></p></div>
+            <label for="device">Device reference</label><input id="device" value="LOCAL-TEST" maxlength="64" pattern="[A-Za-z0-9_-]+" required aria-describedby="device-help"><small id="device-help">Use a device code, without patient names.</small>
+            <button class="primary" id="predict-button" type="submit">Analyze recording <span aria-hidden="true">→</span></button>
+          </form><p id="prediction-status" class="muted" role="status" aria-live="polite"></p>
+          <div id="audio-preview" hidden><audio id="recording-player" controls preload="metadata" aria-label="Preview the selected local recording"></audio><p id="audio-duration" class="footnote"></p></div>
+          <div id="run-progress" class="run-progress" hidden><span class="pulse" aria-hidden="true"></span><span id="run-elapsed">Processing…</span><small>One local job · stops after 10 minutes</small></div>
+          <div class="model-card"><p class="eyebrow">MODEL FOR NEXT ANALYSIS</p><strong id="model-id">Loading…</strong><p id="model-classes" class="muted"></p><p id="speech-status" class="muted"></p><small>Scores are raw outputs, not probabilities or diagnostic certainty. Experimental detectors are marked in each result.</small></div>
+        </section>
+    <section class="panel events-panel history-panel"><div class="panel-heading"><h2>Saved Results</h2><button id="refresh" class="secondary" type="button">Refresh</button></div><div class="filters"><div><label for="source-filter">Source</label><select id="source-filter"><option value="local">Local results</option><option value="firebase">Firebase</option></select></div><div><label for="device-filter">Device</label><select id="device-filter"><option value="all">All devices</option></select></div><div><label for="state-filter">Decision</label><select id="state-filter"><option value="all">All decisions</option><option value="target_detected">Detected sound</option><option value="background">Background</option><option value="quiet">Quiet / no sound</option><option value="uncertain">Uncertain</option><option value="stream_unavailable">Input unavailable</option></select></div></div><p id="event-summary" class="muted">No results loaded.</p>
+          <section class="stats overview-stats" aria-label="Visible result counts" aria-describedby="event-summary">
+      <div><span>Detected sounds</span><strong id="count-target">0</strong></div>
+      <div><span>No target detected</span><strong id="count-quiet">0</strong></div>
+      <div><span>Uncertain</span><strong id="count-uncertain">0</strong></div>
+      <div><span>Input unavailable</span><strong id="count-error">0</strong></div>
+    </section>
+      <div id="events-empty" class="empty"><span aria-hidden="true">◌</span><h3>Ready when you are</h3><p>Analyze a recording or connect an existing local stream log.</p></div><div class="table-scroll"><table id="events-table" hidden><thead><tr><th>Result created</th><th>Device</th><th>Decision</th><th>Sound / reason</th><th>Raw score</th><th>Review</th></tr></thead><tbody id="events-body"></tbody></table></div><p class="footnote">Summary counts describe only this filtered, limited result list. Open a result for acoustic-region counts and timing; these are not confirmed physiological cough counts.</p>
+    </section>
+    </div>
+    <section class="panel coverage-panel" id="capabilities"><div class="panel-heading"><h2>Sound Coverage and Evidence</h2></div><p class="muted">A requested sound can appear here before reliable detection is available. Read its evidence status and limitation alongside every result.</p><p id="coverage-context" class="footnote"></p><div id="capability-grid" class="capability-grid"></div></section>
+    <footer><span>Research prototype · review recordings alongside results.</span><span>No simulated patient data. No audio uploaded to Firebase.</span></footer>
+  </main><script src="/analytics.js"></script><script src="/app.js"></script>
+</body>
+</html>

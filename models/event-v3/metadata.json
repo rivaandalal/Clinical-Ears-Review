@@ -1,0 +1,156 @@
+{
+  "schema_version": 2,
+  "status": "complete",
+  "feature_pipeline": "yamnet-16khz-mean-max-v3",
+  "sample_rate": 16000,
+  "segment_seconds": 10,
+  "embedding_dim": 2048,
+  "preprocessing": "mono-first-10s-native-duration-no-normalization",
+  "pooling": "mean_max",
+  "backbone_sha256": "4730c9bde533285dc0b74b8b94c798273b40d91fc746b17f0c9281ac8764d6b8",
+  "classes": [
+    "Coughing_Audios",
+    "Sneezing_Audios",
+    "Throat_Clearing_Audios",
+    "background"
+  ],
+  "background_class": "background",
+  "model_file": "yamnet_classifier.keras",
+  "labels_file": "classes.npy",
+  "artifact_sha256": {
+    "yamnet_classifier.keras": "9aa1deb56c09080ee42c374c703a8c7302dcfd98d48a4d7ee08fad37fda45c9c",
+    "classes.npy": "999d989c659b20e8502e8344bba5b78cf818bd222850e97822c2c843774c1e48"
+  },
+  "feature_manifest_sha256": "c8c2dc2d729cc42e904253d25a137cdbae70cc883f8a2942cf166819c26558b7",
+  "probability_calibrated": false,
+  "threshold_status": "validation_tuned_not_probability_calibrated",
+  "license_notice": "Research mixture: VocalSound CC-BY-SA4.0; ESC50 CC-BY-NC3.0",
+  "scope": "cough, sneeze, throat clearing, background; other clinical classes unsupported",
+  "training": {
+    "seed": 42,
+    "train_examples": 22627,
+    "model_val_examples": 1765,
+    "selection": {
+      "selected": "mlp_balanced",
+      "candidates": [
+        {
+          "name": "linear_balanced",
+          "hidden_units": 0,
+          "balanced": true,
+          "model_val_macro_f1": 0.6624995577693864,
+          "model_val_cross_entropy": 0.693263053894043,
+          "model_val_per_class": {
+            "Coughing_Audios": {
+              "precision": 0.7625,
+              "recall": 0.6958174904942965,
+              "f1": 0.727634194831014,
+              "tp": 183,
+              "fp": 57,
+              "fn": 80,
+              "support": 263
+            },
+            "Sneezing_Audios": {
+              "precision": 0.5552486187845304,
+              "recall": 0.7416974169741697,
+              "f1": 0.6350710900473933,
+              "tp": 201,
+              "fp": 161,
+              "fn": 70,
+              "support": 271
+            },
+            "Throat_Clearing_Audios": {
+              "precision": 0.5510204081632653,
+              "recall": 0.7213740458015268,
+              "f1": 0.6247933884297521,
+              "tp": 189,
+              "fp": 154,
+              "fn": 73,
+              "support": 262
+            }
+          },
+          "epochs_run": 10
+        },
+        {
+          "name": "mlp_balanced",
+          "hidden_units": 128,
+          "balanced": true,
+          "model_val_macro_f1": 0.6740639686995861,
+          "model_val_cross_entropy": 0.6210529208183289,
+          "model_val_per_class": {
+            "Coughing_Audios": {
+              "precision": 0.7424242424242424,
+              "recall": 0.7452471482889734,
+              "f1": 0.7438330170777989,
+              "tp": 196,
+              "fp": 68,
+              "fn": 67,
+              "support": 263
+            },
+            "Sneezing_Audios": {
+              "precision": 0.6245733788395904,
+              "recall": 0.6752767527675276,
+              "f1": 0.648936170212766,
+              "tp": 183,
+              "fp": 110,
+              "fn": 88,
+              "support": 271
+            },
+            "Throat_Clearing_Audios": {
+              "precision": 0.6145454545454545,
+              "recall": 0.6450381679389313,
+              "f1": 0.6294227188081936,
+              "tp": 169,
+              "fp": 106,
+              "fn": 93,
+              "support": 262
+            }
+          },
+          "epochs_run": 16
+        },
+        {
+          "name": "mlp_unweighted",
+          "hidden_units": 128,
+          "balanced": false,
+          "model_val_macro_f1": 0.6655437651400514,
+          "model_val_cross_entropy": 0.6026991009712219,
+          "model_val_per_class": {
+            "Coughing_Audios": {
+              "precision": 0.7126865671641791,
+              "recall": 0.7262357414448669,
+              "f1": 0.71939736346516,
+              "tp": 191,
+              "fp": 77,
+              "fn": 72,
+              "support": 263
+            },
+            "Sneezing_Audios": {
+              "precision": 0.6201298701298701,
+              "recall": 0.7047970479704797,
+              "f1": 0.6597582037996546,
+              "tp": 191,
+              "fp": 117,
+              "fn": 80,
+              "support": 271
+            },
+            "Throat_Clearing_Audios": {
+              "precision": 0.6284584980237155,
+              "recall": 0.6068702290076335,
+              "f1": 0.6174757281553398,
+              "tp": 159,
+              "fp": 94,
+              "fn": 103,
+              "support": 262
+            }
+          },
+          "epochs_run": 12
+        }
+      ],
+      "selection_split": "model_val",
+      "test_used_for_selection": false
+    },
+    "threads": 1,
+    "batch_size": 16,
+    "augmentation": "one-training-target-environmental-mix-snr10-25db-gain-minus9-plus3-seed42"
+  },
+  "decision_policy_sha256": "3d6640323cbc107c98e6405fcd39446f542b4b9f6dfbb846eed072381fc07396"
+}

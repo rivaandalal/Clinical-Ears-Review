@@ -1,0 +1,123 @@
+{
+  "schema_version": 2,
+  "feature_pipeline": "yamnet-16khz-mean-max-v3",
+  "sample_rate": 16000,
+  "segment_seconds": 10,
+  "embedding_dim": 2048,
+  "preprocessing": "mono-first-10s-native-duration-no-normalization",
+  "pooling": "mean_max",
+  "backbone_sha256": "4730c9bde533285dc0b74b8b94c798273b40d91fc746b17f0c9281ac8764d6b8",
+  "background_class": "background",
+  "status": "complete",
+  "model_file": "yamnet_classifier.keras",
+  "labels_file": "classes.npy",
+  "classes": [
+    "Coughing_Audios",
+    "Sneezing_Audios",
+    "Throat_Clearing_Audios",
+    "Moaning_Audios",
+    "Panting_Audios",
+    "Screaming_Audios",
+    "Crying_Audios",
+    "Snoring_Audios",
+    "background"
+  ],
+  "minimum_audio_seconds": 0.25,
+  "scope": "9 acoustic labels including background; exploratory public-clip research, no bedside, clinical distress, sleep-apnea or severity validation.",
+  "excluded_sources": [
+    "fsd50k"
+  ],
+  "untrained_targets": [
+    "Gasp_Audios"
+  ],
+  "research_status": "experimental_opt_in",
+  "experiment_plan_sha256": "3bc81781d11daa337068e7108bc713b68645f6e3e57c8c563cf2ef1691891dc9",
+  "unsupported": [
+    "choking",
+    "gagging",
+    "wheezing",
+    "vomiting",
+    "retching",
+    "spoken_calls_for_help"
+  ],
+  "artifact_sha256": {
+    "yamnet_classifier.keras": "a1326d5f1993bf69781a2c6a993814f3bf8f5248d8ff05fc05edbffdbc4a4a84",
+    "classes.npy": "23006581f99b92cc2c9ce796c667aee2facfd20ac744f12f61327f37e1f4ba75"
+  },
+  "parent_artifact_sha256": {
+    "yamnet_classifier.keras": "8df0b236f63b95d8792513a27c4e8385a16c68495bb5bbed7e9cf80bbad0f1a4",
+    "classes.npy": "b4566970b29451651423cac3e5947b6a7671e51922f0a3570443ce1a1a7e795d"
+  },
+  "decision_policy_sha256": "162cec0053fc7c614fb2b4f639b6a5254dfde817ed4e30bda59af3dd92946cd9",
+  "feature_manifest_sha256": "eb65c60bfac0583379488697c0860919856348b24232f1c36e3a079e72d3cad4",
+  "cache_contract_sha256": "227cd919d1f8fb268f11f8dec759a83e7f497ed8c929f8dc3d35ab4b98a4b19c",
+  "selection_sha256": "3a590966b92a31656a6f8b3c08569a62e9842d7bebe12a287643c6cad38076de",
+  "probability_calibrated": false,
+  "threshold_status": "small_validation_tuned_not_probability_calibrated",
+  "license_notice": "Research inputs: VocalSound CC BY-SA4.0; ESC50 CC BY-NC3.0; Deeply NVD CC BY-NC-ND4.0. No raw/processed audio redistributed. Model redistribution rights are not established by this experiment. FSD50K recordings retain per-clip Creative Commons licenses; no FSD50K audio redistributed. ESC-50 infant crying/snoring retain CC BY-NC 3.0; no source audio redistributed. ESC-50 infant crying/snoring retain CC BY-NC 3.0; no source audio redistributed.",
+  "training": {
+    "selection": "warm_started_vocal_head",
+    "examples": 15109,
+    "original_families": 2488,
+    "synthetic_slots": 12621,
+    "counts": {
+      "original/background": 3219,
+      "original/Sneezing_Audios": 2884,
+      "original/Coughing_Audios": 2845,
+      "original/Throat_Clearing_Audios": 3012,
+      "nonverbal/Coughing_Audios": 189,
+      "nonverbal/Crying_Audios": 99,
+      "nonverbal/background": 1703,
+      "nonverbal/Moaning_Audios": 209,
+      "nonverbal/Panting_Audios": 166,
+      "nonverbal/Screaming_Audios": 110,
+      "nonverbal/Sneezing_Audios": 165,
+      "nonverbal/Throat_Clearing_Audios": 210,
+      "esc50_snoring_v1/Snoring_Audios": 165,
+      "esc50_crying_baby_v1/Crying_Audios": 133
+    },
+    "development_examples": 871,
+    "policy_examples": 886,
+    "plan": {
+      "seed": 42,
+      "candidates": [
+        "linear_frozen_embeddings",
+        "warm_started_vocal_head"
+      ],
+      "excluded_sources": [
+        "fsd50k"
+      ],
+      "classes": [
+        "Coughing_Audios",
+        "Sneezing_Audios",
+        "Throat_Clearing_Audios",
+        "Moaning_Audios",
+        "Panting_Audios",
+        "Screaming_Audios",
+        "Crying_Audios",
+        "Snoring_Audios",
+        "background"
+      ],
+      "inherited_source_exposure": "Saved vocal normalization and warm-start weights include prior FSD50K training. Source exclusion applies to this experiment's audio in every role, not to historical pretraining.",
+      "unaugmented_control": false,
+      "matched_control_rule": "Replace augmented fitting slots with original features; preserve family weights, order, batch size and maximum updates. Early stopping remains validation-only.",
+      "learning_rate": 0.0003,
+      "maximum_epochs": 40,
+      "batch_size": 16,
+      "training_weights": "inverse original-family frequency per class times family_weight; normalized to mean 1",
+      "validation_weights": "inverse cohort/label frequency, normalized to mean 1",
+      "normalization": "Saved unaugmented vocal frozen normalization",
+      "backbone": "frozen YAMNet",
+      "minimum_audio_seconds": 0.25,
+      "scope": "Training-only tempo, pitch and gain variants of the sealed vocal manifest; original families retain total weight; unchanged validation/test recordings.",
+      "early_stopping": "validation weighted cross entropy; patience5; restore best weights",
+      "selection": "mean of cohort-specific supported-class macroF1 including background, argmax with signal/length gates; linear wins ties",
+      "policy": "separate val speakers only after head selection",
+      "test_used_for_selection": false,
+      "test_status": "All supplied test cohorts are previously inspected historical regression. Physical-device evidence is still required."
+    }
+  },
+  "restored_from": "models/vocal-augmented-non-fsd50k-v1",
+  "restored_policy_configuration": "augmented_combined",
+  "restored_policy_lock_sha256": "4625e404ce4b495ebbd56b7097dad98ce490ff20a5879c2c766de109016574b7"
+}

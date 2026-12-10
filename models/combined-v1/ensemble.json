@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "model_id": "combined-v1",
+  "status": "experimental_opt_in",
+  "recording_domain": "ambient",
+  "experts": {
+    "nonverbal-v1": {
+      "directory": "models/nonverbal-v1",
+      "metadata_sha256": "374359634f703b062f10b47c542dd1cdda172c04e5b2b6a9ef95843b21d25263"
+    },
+    "vocal-expanded-v1": {
+      "directory": "models/vocal-expanded-v1",
+      "metadata_sha256": "06153492e93221c47e2db1d4b6aeddae902ace5c8d4dc4519ba36ded66e6bbc6"
+    },
+    "heavy-breathing-v1": {
+      "directory": "models/heavy-breathing-v1",
+      "metadata_sha256": "97b5ed556ddefdcb8d19f41d6e6aee2c2056ab3c830df8cd589e26fc38fd3bd0"
+    }
+  },
+  "routes": {
+    "Coughing_Audios": "nonverbal-v1",
+    "Sneezing_Audios": "nonverbal-v1",
+    "Throat_Clearing_Audios": "nonverbal-v1",
+    "Crying_Audios": "vocal-expanded-v1",
+    "Screaming_Audios": "vocal-expanded-v1",
+    "Snoring_Audios": "vocal-expanded-v1",
+    "Moaning_Audios": "vocal-expanded-v1",
+    "Gasp_Audios": "vocal-expanded-v1",
+    "Panting_Audios": "heavy-breathing-v1"
+  },
+  "window_seconds": 10,
+  "hop_seconds": 2,
+  "rule": "Full original expert argmax, threshold, margin and minimum duration, followed by assigned-label filtering; retain all accepted targets without cross-head score comparison.",
+  "selection": "Keep deployed core expert; use vocal expansion for added vocal labels and the dedicated heavy detector for its named target. Locked validation evidence informs this fixed routing; no claim of globally optimal selection.",
+  "new_training": false,
+  "joint_calibration": false,
+  "unbiased_test": false,
+  "auscultation": {
+    "directory": "models/respiratory-v1",
+    "metadata_sha256": "f225cb4f965a875c563442a64fb52c2d03890913bf046c168beaed759548b45e",
+    "reason": "Existing default preserves original respiratory decision process. Expanded alternative remains an explicit research choice."
+  }
+}

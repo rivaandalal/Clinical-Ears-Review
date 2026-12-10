@@ -1,0 +1,25 @@
+{
+  "kind": "final_combined",
+  "directory": "models/combined-augmented-weighted-7-3-v1",
+  "model_id": "combined-augmented-weighted-7-3-v1",
+  "branch": "main",
+  "reason": "User-finalized archived augmented_combined model; exact 7:3 recall:precision target policies. No fallback or alternate runtime model.",
+  "artifact_sha256": {
+    "models/combined-augmented-weighted-7-3-v1/ensemble.json": "584a9868965e52adb758996eed770377358024f3b4656330d04adfc5d07ab25f",
+    "models/combined-augmented-weighted-7-3-v1/experts/candidate/yamnet_classifier.keras": "a1326d5f1993bf69781a2c6a993814f3bf8f5248d8ff05fc05edbffdbc4a4a84",
+    "models/combined-augmented-weighted-7-3-v1/experts/candidate/metadata.json": "8be8c9e0db145174519d16d26294cafbf8b0fe9f7603f6235d92122d0002a776",
+    "models/combined-augmented-weighted-7-3-v1/experts/candidate/thresholds.json": "64cda1dbd63ec3958dba5e3283de6c640c2438a7db3a030c98d8744e4b3cb088",
+    "models/combined-augmented-weighted-7-3-v1/experts/candidate/classes.npy": "23006581f99b92cc2c9ce796c667aee2facfd20ac744f12f61327f37e1f4ba75",
+    "models/combined-augmented-weighted-7-3-v1/experts/candidate/decision_policy.json": "162cec0053fc7c614fb2b4f639b6a5254dfde817ed4e30bda59af3dd92946cd9",
+    "models/combined-augmented-weighted-7-3-v1/experts/nonverbal-v1/yamnet_classifier.keras": "31b40f7033df0fc4aac27d50b415b7ad95dbe4abaa174a835e901169e4631cbb",
+    "models/combined-augmented-weighted-7-3-v1/experts/nonverbal-v1/metadata.json": "79fbf4766243a39344396dfe6916dfb38934226397df35a75ce4009ae6139a32",
+    "models/combined-augmented-weighted-7-3-v1/experts/nonverbal-v1/thresholds.json": "260582c01ad39026f9eed16700e8bf734a15f681f5661421b51a2514af496e6d",
+    "models/combined-augmented-weighted-7-3-v1/experts/nonverbal-v1/classes.npy": "999d989c659b20e8502e8344bba5b78cf818bd222850e97822c2c843774c1e48",
+    "models/combined-augmented-weighted-7-3-v1/experts/nonverbal-v1/decision_policy.json": "5190863fa2d1afa91d7b43c6456b5c6886c06904239279a9c4fe5898f435b745",
+    "models/combined-augmented-weighted-7-3-v1/experts/vocal-expanded-v1/yamnet_classifier.keras": "8df0b236f63b95d8792513a27c4e8385a16c68495bb5bbed7e9cf80bbad0f1a4",
+    "models/combined-augmented-weighted-7-3-v1/experts/vocal-expanded-v1/metadata.json": "9c32d148704cdb843f64feee179bcc6faa5f934dd0f06e80dbb2d1acb9e2865d",
+    "models/combined-augmented-weighted-7-3-v1/experts/vocal-expanded-v1/thresholds.json": "e3e0be4ba6f92c7bc55dbe96de284a73a7effe86c774ded3c991c339ec06a272",
+    "models/combined-augmented-weighted-7-3-v1/experts/vocal-expanded-v1/classes.npy": "b4566970b29451651423cac3e5947b6a7671e51922f0a3570443ce1a1a7e795d",
+    "models/combined-augmented-weighted-7-3-v1/experts/vocal-expanded-v1/decision_policy.json": "5b74d2081e6914f2e7fbab251e2aa34a6b514dd03d15de14af91024af0f9891e"
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "artifact_file": "artifact.npz",
+  "artifact_sha256": {
+    "artifact.npz": "aac6dff80afb4e832a4df1d76b227c687829468eeb34ed087d07e01f9fd950f4"
+  },
+  "backbone_frozen": true,
+  "backbone_sha256": "4730c9bde533285dc0b74b8b94c798273b40d91fc746b17f0c9281ac8764d6b8",
+  "cache_contract_sha256": "5d7d6392c002c88aedd86b379b704b9c9f1b31d267448c7930a325eeaba93c62",
+  "classes": [
+    "normal",
+    "crackle",
+    "wheeze",
+    "both"
+  ],
+  "classifier": "linear-two-target-v1",
+  "decision_policy_sha256": "98c88c0d477743e4ccb95baf28f09bbdc4b4f1e11ff06187b787e960ae8bd5df",
+  "feature_dim": 2492,
+  "feature_integrity": {
+    "features_sha256": "ab40083608c6506468f5aaad41ef127c6d4ec0b61ca29625ef42468b72252369",
+    "manifest_sha256": "5d5a51da26a959191ca5b7cdc71a7929e59821956c39adcce79eca4a16d49069"
+  },
+  "feature_pipeline": "respiratory-spectral-yamnet-mean-max-v1",
+  "fit_roles": [
+    "train"
+  ],
+  "limitations": [
+    "Experimental respiratory-cycle classifier for recorded auscultation.",
+    "Not evaluated for room microphones or diagnosis.",
+    "Normal means neither annotated finding, not absence of disease.",
+    "YAMNet is frozen; only two linear finding heads were trained.",
+    "Arbitrary window boundaries differ from expert respiratory-cycle boundaries."
+  ],
+  "manifest_sha256": "6699322fafe3b7ec3f16bc67eb8576e218ff883532e277c92a0a6afc1bf6d765",
+  "max_seconds": 60,
+  "min_seconds": 0.25,
+  "name": "ICBHI patient-separated spectral and frozen-YAMNet linear fusion",
+  "policy_role": "policy_val",
+  "preprocessing": "native-cycle-chunks-at-most-10s-no-normalization-global-frame-mean-max",
+  "probability_calibrated": false,
+  "random_seed": 42,
+  "recording_domain": "auscultation",
+  "sample_rate": 16000,
+  "schema_version": 1,
+  "score_type": "signed_linear_svm_margin",
+  "selection_metric": "patient-weighted binary F1 at unchanged zero margin",
+  "selection_role": "model_val",
+  "selection_sha256": "d0c03828a368ba72df77d719d0f10e1e407c1fa4c85a2c20fd8aa0e0db5d498c",
+  "silence_dbfs": -100.0,
+  "solver": {
+    "class_weight": "balanced",
+    "dual": "auto",
+    "loss": "squared_hinge",
+    "max_iter": 2000,
+    "penalty": "l2",
+    "random_state": 42,
+    "tol": 0.0001
+  },
+  "status": "complete",
+  "targets": [
+    "crackle",
+    "wheeze"
+  ],
+  "test_used_for_selection": false,
+  "training_cycles": 2624,
+  "training_patients": 53,
+  "training_weighting": "inverse patient cycle count times training class balance"
+}

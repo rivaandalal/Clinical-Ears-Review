@@ -1,0 +1,5 @@
+VocalSound by Yuan Gong, Jin Yu and James Glass.
+License: CC BY-SA4.0 https://creativecommons.org/licenses/by-sa/4.0/
+Source: https://github.com/YuanGongND/vocalsound
+DOI:10.1109/ICASSP43922.2022.9746828
+Modified: resampled to16k mono PCM16; grouped subset selected. Original files retained in archive.

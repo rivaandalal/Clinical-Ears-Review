@@ -1,0 +1,103 @@
+{
+  "schema_version": 2,
+  "feature_pipeline": "yamnet-16khz-mean-max-v3",
+  "sample_rate": 16000,
+  "segment_seconds": 10,
+  "embedding_dim": 2048,
+  "preprocessing": "mono-first-10s-native-duration-no-normalization",
+  "pooling": "mean_max",
+  "backbone_sha256": "4730c9bde533285dc0b74b8b94c798273b40d91fc746b17f0c9281ac8764d6b8",
+  "background_class": "background",
+  "status": "complete",
+  "model_file": "yamnet_classifier.keras",
+  "labels_file": "classes.npy",
+  "classes": [
+    "Coughing_Audios",
+    "Sneezing_Audios",
+    "Throat_Clearing_Audios",
+    "Moaning_Audios",
+    "Panting_Audios",
+    "Screaming_Audios",
+    "Crying_Audios",
+    "Gasp_Audios",
+    "Snoring_Audios",
+    "background"
+  ],
+  "minimum_audio_seconds": 0.25,
+  "scope": "Ten acoustic labels including infant crying and snoring; exploratory public-clip research, no bedside, clinical distress, sleep-apnea or severity validation.",
+  "research_status": "experimental_opt_in",
+  "experiment_plan_sha256": "eaa8a1c2bfabc6e8d03d750857bc17c4861163f8b545ed54cad00b2019cce85a",
+  "unsupported": [
+    "choking",
+    "gagging",
+    "wheezing",
+    "vomiting",
+    "retching",
+    "spoken_calls_for_help"
+  ],
+  "artifact_sha256": {
+    "yamnet_classifier.keras": "8df0b236f63b95d8792513a27c4e8385a16c68495bb5bbed7e9cf80bbad0f1a4",
+    "classes.npy": "b4566970b29451651423cac3e5947b6a7671e51922f0a3570443ce1a1a7e795d"
+  },
+  "parent_artifact_sha256": {
+    "yamnet_classifier.keras": "a58deb1d0fb7ed0a1e1cebf69971927651f8eec6730310cd94bec76b68c92193",
+    "classes.npy": "e5c37d0d7393e2305bb14e0090cfd229eb6cd5ae216597fa72c97add727e36d2"
+  },
+  "decision_policy_sha256": "5b74d2081e6914f2e7fbab251e2aa34a6b514dd03d15de14af91024af0f9891e",
+  "feature_manifest_sha256": "93f999a5fb6e576a94df652ecf509ff9c1d2a078a57c2b3e253cbc1d14917845",
+  "cache_contract_sha256": "9ef02c57713352448531c698f98be730a5f15a88ab7b2e9cd4340c77d337ce73",
+  "selection_sha256": "94a331cad59991390643ade8ad2c5fcc0cab4e3ae31a56d8749e98a617b0d8c6",
+  "probability_calibrated": false,
+  "threshold_status": "small_validation_tuned_not_probability_calibrated",
+  "license_notice": "Research inputs: VocalSound CC BY-SA4.0; ESC50 CC BY-NC3.0; Deeply NVD CC BY-NC-ND4.0. No raw/processed audio redistributed. Model redistribution rights are not established by this experiment. FSD50K recordings retain per-clip Creative Commons licenses; no FSD50K audio redistributed. ESC-50 infant crying/snoring retain CC BY-NC 3.0; no source audio redistributed.",
+  "training": {
+    "selection": "linear_frozen_embeddings",
+    "examples": 2715,
+    "counts": {
+      "original/background": 500,
+      "original/Sneezing_Audios": 500,
+      "original/Coughing_Audios": 500,
+      "original/Throat_Clearing_Audios": 500,
+      "nonverbal/Coughing_Audios": 32,
+      "nonverbal/Crying_Audios": 15,
+      "nonverbal/background": 252,
+      "nonverbal/Moaning_Audios": 30,
+      "nonverbal/Panting_Audios": 24,
+      "nonverbal/Screaming_Audios": 28,
+      "nonverbal/Sneezing_Audios": 29,
+      "nonverbal/Throat_Clearing_Audios": 32,
+      "fsd50k/Gasp_Audios": 31,
+      "fsd50k/Crying_Audios": 14,
+      "fsd50k/Screaming_Audios": 74,
+      "fsd50k/background": 108,
+      "esc50_snoring_v1/Snoring_Audios": 24,
+      "esc50_crying_baby_v1/Crying_Audios": 22
+    },
+    "development_examples": 941,
+    "policy_examples": 958,
+    "plan": {
+      "seed": 42,
+      "candidates": [
+        "linear_frozen_embeddings",
+        "expanded_v2_head"
+      ],
+      "learning_rate": 0.0003,
+      "maximum_epochs": 40,
+      "batch_size": 16,
+      "training_weights": "inverse label frequency, normalized to mean 1; no oversampling or synthetic audio",
+      "validation_weights": "inverse cohort/label frequency, normalized to mean 1",
+      "normalization": "Saved expanded V2 frozen normalization",
+      "backbone": "frozen YAMNet",
+      "minimum_audio_seconds": 0.25,
+      "scope": "Same first-ten-second native-duration feature contract; added ESC infant crying and snoring only. No Coswara or unknown-speaker Kaggle snippets in fitting.",
+      "early_stopping": "validation weighted cross entropy; patience5; restore best weights",
+      "selection": "mean of cohort-specific supported-class macroF1 including background, argmax with signal/length gates; linear wins ties",
+      "policy": "separate val speakers only after head selection",
+      "test_used_for_selection": false,
+      "test_status": "All original/Deeply/FSD50K tests are historical regression. Added ESC crying/snoring and external challenges are newly evaluated after locking."
+    }
+  },
+  "restored_from": "models/vocal-expanded-v1",
+  "restored_policy_configuration": "augmented_combined",
+  "restored_policy_lock_sha256": "4625e404ce4b495ebbd56b7097dad98ce490ff20a5879c2c766de109016574b7"
+}

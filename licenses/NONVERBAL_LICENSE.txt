@@ -1,0 +1,37 @@
+Deeply Nonverbal Vocalization Dataset — public sample
+Creator: Deeply Inc. (2021)
+Source: https://github.com/deeplyinc/Nonverbal-Vocalization-Dataset
+Pinned revision: 3be16dc74cbf40e0d6f8372d2657b41f8a2ba284
+OpenSLR description: https://www.openslr.org/99/
+
+Dataset license: Creative Commons Attribution-NonCommercial-NoDerivatives 4.0
+International (CC BY-NC-ND 4.0).
+License: https://creativecommons.org/licenses/by-nc-nd/4.0/
+Legal text: https://creativecommons.org/licenses/by-nc-nd/4.0/legalcode.en
+
+This file records the dataset's license, not a license for Clinical Ears code.
+The original sample WAVs are downloaded locally, retained byte-for-byte and
+excluded from Git. Local derived features and training artifacts must retain
+their provenance. No commercial-use permission is asserted. The full 56.7-hour
+collection is separately available from Deeply; this repository's public sample
+contains 727 clips at the pinned revision.
+
+CC BY-NC-ND permits sharing the licensed material noncommercially with required
+attribution and notices. It permits producing/reproducing adapted material for
+noncommercial use but restricts sharing adapted material. The license does not
+give a specific determination about whether a particular trained model is
+adapted material. Obtain appropriate permission before a distribution or use
+that is not covered by the license. Do not publish modified source recordings.
+
+Preparation performed here: original WAV bytes and gain remain unchanged;
+filenames determine speaker-group splits and supported/unsupported category
+membership. Separate local manifests record hashes, original categories, and
+signal checks. Deeply does not endorse this project or its results.
+
+Citation supplied by OpenSLR:
+@misc{deeply_nonverbal,
+  title={{Deeply Nonverbal Vocalization dataset}},
+  author={Deeply Inc.},
+  year={2021},
+  url={https://github.com/deeplyinc/Nonverbal-Vocalization-Dataset}
+}

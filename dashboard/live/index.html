@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clinical Ears · Live Sound Monitor</title>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<header><div class="brand"><span class="mark">◉</span><div><span class="eyebrow">CLINICAL EARS</span><h1>Clinical Ears <span>Live Sound Monitor</span></h1></div></div><span class="model-badge">FINAL MODEL <b>7:3 cutoffs</b></span></header>
+<main>
+<section class="intro"><div><h2>Listen. Classify. Review.</h2><p>Complete 10-second recordings · 1-second detail checks · All sound classes</p></div><div class="controls"><button id="start">Start monitoring</button><button id="stop" class="secondary" disabled>Stop</button></div></section>
+<p id="error" role="alert" hidden></p>
+<section class="status-grid" aria-label="System status"><div><span>Microphone</span><strong id="device-state">Checking…</strong><small id="last-capture">No audio received</small></div><div><span>Inference</span><strong id="inference-state">Checking…</strong><small id="capture-progress">Waiting for a complete recording</small></div><div><span>Firebase</span><strong id="cloud-state">Checking…</strong><small id="last-cloud">No verified update</small></div></section>
+<section class="panel" aria-labelledby="sequence-title"><div class="section-heading"><div><span class="eyebrow">CONTINUOUS HISTORY</span><h2 id="sequence-title">Recording sequence</h2></div><button id="follow" class="secondary">Following latest</button></div><div id="sequence" class="sequence"><p class="empty">Completed 10-second recordings will appear here.</p></div><div id="legend" class="legend"></div></section>
+<section class="panel detail-panel" aria-labelledby="recording-title"><div class="section-heading"><div><span class="eyebrow" id="recording-kicker">SELECTED RECORDING</span><h2 id="recording-title">Waiting for audio</h2><p id="recording-time">A result appears after all 10 seconds have arrived and processing completes.</p></div><span id="source" class="badge">No result yet</span></div>
+<div class="record-summary"><div><span>Full 10-second result</span><strong id="result">—</strong></div><div><span>Estimated cough / sneeze activity</span><strong id="duration">—</strong></div><div><span>Processing + cloud delay</span><strong id="latency">—</strong></div></div>
+<div class="split-heading"><h3>Inside this recording</h3><span>k = 1 second · select a block to inspect</span></div><div id="timeline" class="timeline"><p class="empty">No detail checks yet.</p></div><p class="note">One-second detail checks use the same model and cutoffs. They are separate from the full-recording result and may disagree with it. Activity duration is approximate, not an individual cough or sneeze count.</p>
+<div class="section-heading score-heading"><h3 id="scores-title">Scores for the full 10 seconds</h3><button id="whole" class="secondary" disabled>Show full recording</button></div><p class="note">Confidence is the raw model score, not a calibrated probability. “Accepted” follows the specialist’s complete decision rule; crossing a cutoff alone may not be enough.</p>
+<div class="table-scroll"><table class="scores"><thead><tr><th>Sound class</th><th>Confidence / score</th><th>Individual cutoff</th><th>Decision</th></tr></thead><tbody id="scores"></tbody></table></div>
+<details><summary>Exact timestamps and recording details</summary><dl id="timestamps"></dl></details></section>
+<section class="panel" aria-labelledby="history-title"><div class="section-heading"><div><span class="eyebrow">PERSISTENT LOG</span><h2 id="history-title">Inference history</h2></div><a href="history.json" class="button secondary" download>Export history</a></div><div class="table-scroll"><table class="history"><thead><tr><th>Received at (local time)</th><th>Classification</th><th>Detail checks</th><th>Publication</th><th></th></tr></thead><tbody id="history"></tbody></table></div><button id="older" class="secondary">Load earlier records</button><p class="note">The latest 500 verified recordings and 100 connection records are retained locally, plus pending uploads. Firebase keeps published history. Disconnects and gaps are logged, never counted as quiet audio.</p></section>
+<details class="panel"><summary>Connection and audio-gap log</summary><div id="connection-log" class="note"></div></details>
+<footer><p id="timing">Timestamps use the Mac’s receive clock. The microphone does not supply synchronized capture timestamps.</p><p>Clinical Ears · Finalized augmented combined model · Raw audio stays local</p></footer>
+</main>
+</body></html>

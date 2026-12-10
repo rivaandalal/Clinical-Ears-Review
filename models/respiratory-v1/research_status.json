@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "artifact_sha256": "aac6dff80afb4e832a4df1d76b227c687829468eeb34ed087d07e01f9fd950f4",
+  "decision_policy_sha256": "98c88c0d477743e4ccb95baf28f09bbdc4b4f1e11ff06187b787e960ae8bd5df",
+  "readiness": "insufficient_held_out_performance",
+  "message": "This model performed poorly on unseen patients; use it only to inspect this research experiment, not for monitoring or alarms.",
+  "evidence": "reports/respiratory-v1/evaluation.json"
+}

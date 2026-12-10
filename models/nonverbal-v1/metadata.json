@@ -1,0 +1,77 @@
+{
+  "schema_version": 2,
+  "feature_pipeline": "yamnet-16khz-mean-max-v3",
+  "sample_rate": 16000,
+  "segment_seconds": 10,
+  "embedding_dim": 2048,
+  "preprocessing": "mono-first-10s-native-duration-no-normalization",
+  "pooling": "mean_max",
+  "backbone_sha256": "4730c9bde533285dc0b74b8b94c798273b40d91fc746b17f0c9281ac8764d6b8",
+  "classes": [
+    "Coughing_Audios",
+    "Sneezing_Audios",
+    "Throat_Clearing_Audios",
+    "background"
+  ],
+  "background_class": "background",
+  "scope": "cough, sneeze, throat clearing, background; other clinical classes unsupported",
+  "status": "complete",
+  "model_file": "yamnet_classifier.keras",
+  "labels_file": "classes.npy",
+  "artifact_sha256": {
+    "yamnet_classifier.keras": "31b40f7033df0fc4aac27d50b415b7ad95dbe4abaa174a835e901169e4631cbb",
+    "classes.npy": "999d989c659b20e8502e8344bba5b78cf818bd222850e97822c2c843774c1e48"
+  },
+  "parent_artifact_sha256": {
+    "yamnet_classifier.keras": "9aa1deb56c09080ee42c374c703a8c7302dcfd98d48a4d7ee08fad37fda45c9c",
+    "classes.npy": "999d989c659b20e8502e8344bba5b78cf818bd222850e97822c2c843774c1e48"
+  },
+  "decision_policy_sha256": "a94a8960e3f171fa472266b81497c22c3089dbb5e0499e89d64c6e22ca8cac08",
+  "feature_manifest_sha256": "6a5e3acbca4946761da6f09457afed36ffb8e1f6946b16b5a3ad22e6bffcbb11",
+  "cache_contract_sha256": "9de8311e4456e273247ceaf4269662b23d1f38e97243ff6177e6379d17c35111",
+  "selection_sha256": "d1526a5f208d3b46bcf434caf6f9647e2c08dc6e1f02c9f618e6b909dca62b2d",
+  "probability_calibrated": false,
+  "threshold_status": "validation_tuned_not_probability_calibrated",
+  "license_notice": "Research inputs: VocalSound CC BY-SA4.0; ESC50 CC BY-NC3.0; Deeply NVD CC BY-NC-ND4.0. No raw/processed audio redistributed. Model redistribution rights are not established by this experiment.",
+  "training": {
+    "selection": "warmstart_lr_1e-05",
+    "parent_retained": false,
+    "examples": 2345,
+    "counts": {
+      "original/background": 500,
+      "original/Sneezing_Audios": 500,
+      "original/Coughing_Audios": 500,
+      "original/Throat_Clearing_Audios": 500,
+      "nonverbal/Coughing_Audios": 32,
+      "nonverbal/background": 252,
+      "nonverbal/Sneezing_Audios": 29,
+      "nonverbal/Throat_Clearing_Audios": 32
+    },
+    "development_examples": 909,
+    "policy_examples": 800,
+    "policy_origin": "bounded original policy-validation subset",
+    "plan": {
+      "seed": 42,
+      "candidates": [
+        "parent_v3_unchanged",
+        "warmstart_lr_1e-05",
+        "warmstart_lr_5e-05"
+      ],
+      "learning_rates": [
+        1e-05,
+        5e-05
+      ],
+      "maximum_epochs": 12,
+      "batch_size": 16,
+      "backbone": "frozen",
+      "normalization": "parent normalization preserved and frozen",
+      "training_weights": "inverse class count; NVD multiplier2; mean normalized to1",
+      "early_stopping": "equal-source-weighted development cross entropy; patience3; restore best weights",
+      "model_selection": "average of original model_val and NVD dev target macroF1 with runtime gates; parent wins ties",
+      "policy_selection": "original val only, after head selection; unchanged parent retains its original policy",
+      "fresh_test": "nonverbal/test",
+      "original_test": "historical regression, not independent new test",
+      "test_used_for_selection": false
+    }
+  }
+}
